@@ -1,0 +1,7 @@
+[
+  {"kind": "host", "value": "C9*", "source": "external-scanner-feed", "confidence": 0.90},
+  {"kind": "ip_range", "value": "198.51.100.0/24", "source": "abuseipdb-fixture", "confidence": 0.85},
+  {"kind": "ip_range", "value": "203.0.113.0/24", "source": "emerging-threats", "confidence": 0.92},
+  {"kind": "domain", "value": "c2-update.example.net", "source": "otx-pulse-fixture", "confidence": 0.95},
+  {"kind": "hash", "value": "e3b0c44298fc1c149afbf4c8996fb924", "source": "malwarebazaar-fixture", "confidence": 0.88}
+]

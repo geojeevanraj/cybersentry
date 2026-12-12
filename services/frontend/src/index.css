@@ -1,0 +1,37 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  background: #0b1020;
+  color: #e6edf7;
+}
+body { margin: 0; }
+.shell { min-height: 100vh; display: flex; flex-direction: column; }
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; background: #11182b; border-bottom: 1px solid #1f2a44; }
+.nav { display: flex; gap: 8px; }
+.nav-btn, .btn { background: #1a243d; color: #e6edf7; border: 1px solid #2b3a60; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
+.nav-btn.active { background: #2563eb; border-color: #3b82f6; }
+.main { padding: 24px; max-width: 1280px; width: 100%; margin: 0 auto; box-sizing: border-box; }
+.panel { background: #11182b; border: 1px solid #1f2a44; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+.panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table th, .table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #1f2a44; }
+.clickable:hover { background: #172038; cursor: pointer; }
+.muted { color: #8b9bb8; font-size: 12px; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.badge { padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.badge.critical { background: #7f1d1d; color: #fecaca; }
+.badge.high { background: #7c2d12; color: #fed7aa; }
+.badge.medium { background: #1e3a8a; color: #bfdbfe; }
+.badge.intel { background: #4c1d95; color: #ddd6fe; }
+.badge.status { background: #1f2937; color: #d1d5db; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip, .phase-card { background: #1a243d; border: 1px solid #2b3a60; padding: 6px 10px; border-radius: 6px; font-size: 12px; }
+.phase-name { font-weight: 600; color: #93c5fd; margin-bottom: 2px; }
+.intel-box { margin-top: 16px; padding-top: 12px; border-top: 1px solid #1f2a44; }
+.intel-row { display: flex; gap: 10px; align-items: center; margin-top: 6px; font-size: 13px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 12px; }
+.kpi { background: #172038; border: 1px solid #253252; border-radius: 8px; padding: 16px; }
+.kpi-label { color: #8b9bb8; font-size: 13px; }
+.kpi-value { font-size: 28px; font-weight: 700; margin: 6px 0; color: #60a5fa; }
+.error { background: #7f1d1d; color: #fecaca; padding: 12px; border-radius: 6px; margin-bottom: 16px; }
