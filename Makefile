@@ -88,4 +88,34 @@ verify-m2:
 
 m2: extract test-m2 train evaluate promote writeback verify-m2
 
-.PHONY: mlflow-up migrate-m2 extract test-m2 baseline train hpo evaluate promote writeback verify-m2 m2
+# ---- M3 targets ----
+migrate-m3:
+> $(PSQL) -d $$POSTGRES_DB < db/migrations/003_m3_fusion.sql
+
+test-m3:
+> PYTHONPATH=ml/src pytest -q ml/tests/test_m3_parity.py
+
+baselines:
+> $(PY) -m $(PKG).baselines
+
+sequence:
+> $(PY) -m $(PKG).sequence
+
+fusion:
+> $(PY) -m $(PKG).fusion
+
+evaluate-m3:
+> $(PY) -m $(PKG).evaluate_m3
+
+promote-m3:
+> $(PY) -m $(PKG).promote_m3
+
+writeback-m3:
+> $(PY) -m $(PKG).writeback_m3
+
+verify-m3:
+> $(PY) scripts/verify_m3.py
+
+m3: test-m3 baselines sequence fusion evaluate-m3 promote-m3 writeback-m3 verify-m3
+
+.PHONY: mlflow-up migrate-m2 extract test-m2 baseline train hpo evaluate promote writeback verify-m2 m2 migrate-m3 test-m3 baselines sequence fusion evaluate-m3 promote-m3 writeback-m3 verify-m3 m3
