@@ -1,0 +1,19 @@
+experiment: cybersentry-m3
+run_name: m3-gru-fusion
+triage_budget: 0.01
+gru:
+  seq_len: 32
+  stride: 16
+  emb_dim: 24
+  hidden_dim: 48
+  epochs: 8
+  batch_size: 128
+  lr: 0.003
+  session_window: 5
+baselines:
+  k_min: 2
+  k_max: 7
+fusion:
+  # Calibrated weights are learned via logistic regression on validation scores
+  # (rules + behavioral baseline + GRU sequence NLL)
+  calibration: isotonic
