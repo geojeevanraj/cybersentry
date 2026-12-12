@@ -11,3 +11,6 @@ psycopg2-binary==2.9.10
 boto3==1.35.54
 pytest==8.3.3
 lightgbm==4.5.0
+torch==2.5.1
+redis==5.0.7
+fakeredis==2.26.2

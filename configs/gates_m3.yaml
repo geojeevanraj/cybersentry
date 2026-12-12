@@ -1,0 +1,12 @@
+# M3 Promotion gates - read by promote_m3.py and verify_m3.py.
+gates:
+  # Platform objective: 85%+ of brute-force scenarios surfaced in budget
+  - {path: fused.coverage_T1110, op: '>=', threshold: 0.85}
+  # ...and 85%+ of lateral-movement scenarios - per technique, not averaged
+  - {path: fused.coverage_T1021, op: '>=', threshold: 0.85}
+  # At least half the queue is real attack activity
+  - {path: fused.precision_at_budget, op: '>=', threshold: 0.5}
+  # Sequence model beats rule baseline PR-AUC by >= 20% relative
+  - {path: derived.sequence_vs_rules_pr_auc_lift, op: '>=', threshold: 0.20}
+  # Fused precision beats rule baseline
+  - {path: derived.fused_precision_gain_vs_rules, op: '>', threshold: 0.0}
