@@ -57,3 +57,5 @@ data/processed/
 artifacts/
 reports/
 mlruns/
+services/frontend/node_modules/
+services/frontend/dist/
