@@ -118,4 +118,22 @@ verify-m3:
 
 m3: test-m3 baselines sequence fusion evaluate-m3 promote-m3 writeback-m3 verify-m3
 
-.PHONY: mlflow-up migrate-m2 extract test-m2 baseline train hpo evaluate promote writeback verify-m2 m2 migrate-m3 test-m3 baselines sequence fusion evaluate-m3 promote-m3 writeback-m3 verify-m3 m3
+# ---- M4 targets ----
+migrate-m4:
+> $(PSQL) -d $$POSTGRES_DB < db/migrations/004_m4_stories.sql
+
+replay:
+> $(PY) -m $(PKG).replay_suite
+
+test-m4:
+> PYTHONPATH=.;ml/src pytest -q tests/test_m4_stories.py
+
+api:
+> PYTHONPATH=.;ml/src uvicorn services.api.src.cybersentry_api.main:app --host 0.0.0.0 --port 8000
+
+verify-m4:
+> PYTHONPATH=.;ml/src python scripts/verify_m4.py
+
+m4: replay test-m4 verify-m4
+
+.PHONY: mlflow-up migrate-m2 extract test-m2 baseline train hpo evaluate promote writeback verify-m2 m2 migrate-m3 test-m3 baselines sequence fusion evaluate-m3 promote-m3 writeback-m3 verify-m3 m3 migrate-m4 replay test-m4 api verify-m4 m4
