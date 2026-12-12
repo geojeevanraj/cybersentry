@@ -171,11 +171,12 @@ class BehavioralBaselines:
 
 
 def main():
+    from cybersentry.baselines import BehavioralBaselines as _BB
     df = build_features(pd.read_parquet(PROCESSED / "dataset.parquet"))
     tr = df[df.split == "train"].reset_index(drop=True)
     va = df[df.split == "val"].reset_index(drop=True)
 
-    model = BehavioralBaselines().fit(tr)
+    model = _BB().fit(tr)
     va_scores = model.score_frame(va)["baseline_score"].to_numpy()
     va_pr_auc = float(average_precision_score(va.malicious, va_scores))
 
